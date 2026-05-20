@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+  <title>内容笔记医生</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Toast -->
+  <div class="toast" id="toast">已复制到剪贴板</div>
+
+  <!-- History Panel -->
+  <div class="history-overlay" id="history-overlay"></div>
+  <div class="history-panel" id="history-panel">
+    <div class="history-header">
+      <span>历史记录</span>
+      <button class="history-close" id="history-close">✕</button>
+    </div>
+    <div class="history-list" id="history-list"></div>
+  </div>
+
+  <!-- Home Screen -->
+  <section id="screen-home" class="screen active mode-viral">
+    <header class="header">
+      <div class="header-main">
+        <div>
+          <h1>内容笔记医生</h1>
+          <p>诊断笔记问题 · 一键生成爆款文案</p>
+        </div>
+        <button class="btn-icon" id="btn-history" title="历史记录">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <div class="workflow-strip">
+      <div class="wf-step active"><span class="wf-num">1</span><span class="wf-text">粘贴笔记</span></div>
+      <span class="wf-arrow">→</span>
+      <div class="wf-step"><span class="wf-num">2</span><span class="wf-text">选择标签</span></div>
+      <span class="wf-arrow">→</span>
+      <div class="wf-step"><span class="wf-num">3</span><span class="wf-text">生成报告</span></div>
+    </div>
+
+    <div class="input-wrap">
+      <div class="mode-tabs">
+        <button type="button" class="mode-tab" data-mode="diagnose">🔍 诊断笔记</button>
+        <button type="button" class="mode-tab active" data-mode="viral">✍️ 生成爆款</button>
+      </div>
+
+
+      <div class="textarea-wrap textarea-wrap--hero">
+        <textarea id="note-input" placeholder="把笔记粘贴到这里，支持全平台自媒体文案…"></textarea>
+        <div class="char-count" id="char-count">0 字</div>
+      </div>
+
+      <div class="filter-card" id="chip-filters">
+        <p class="filter-card-title">发布设置 <span class="filter-card-hint">点击展开选择</span></p>
+      <div class="chip-accordion open" data-accordion="platform">
+          <button type="button" class="chip-accordion-head" aria-expanded="true">
+            <span class="chip-accordion-name">平台</span>
+            <span class="chip-accordion-value" id="val-platform">—</span>
+            <span class="chip-accordion-chevron"></span>
+          </button>
+          <div class="chip-accordion-body">
+        <div class="chips" data-group-wrap="platform">
+          <button type="button" class="chip active" data-group="platform" data-value="小红书">小红书</button>
+          <button type="button" class="chip" data-group="platform" data-value="抖音">抖音</button>
+          <button type="button" class="chip" data-group="platform" data-value="快手">快手</button>
+          <button type="button" class="chip" data-group="platform" data-value="B站">B站</button>
+          <button type="button" class="chip" data-group="platform" data-value="公众号">公众号</button>
+          <button type="button" class="chip" data-group="platform" data-value="视频号">视频号</button>
+        </div>
+          </div>
+        </div>
+
+      <div class="chip-accordion" data-accordion="niche">
+          <button type="button" class="chip-accordion-head" aria-expanded="false">
+            <span class="chip-accordion-name">赛道</span>
+            <span class="chip-accordion-value" id="val-niche">—</span>
+            <span class="chip-accordion-chevron"></span>
+          </button>
+          <div class="chip-accordion-body">
+        <div class="chips" data-group-wrap="niche">
+          <button type="button" class="chip active" data-group="niche" data-value="护肤">护肤</button>
+          <button type="button" class="chip" data-group="niche" data-value="美妆">美妆</button>
+          <button type="button" class="chip" data-group="niche" data-value="美甲">美甲</button>
+          <button type="button" class="chip" data-group="niche" data-value="美发">美发</button>
+          <button type="button" class="chip" data-group="niche" data-value="香氛">香氛</button>
+          <button type="button" class="chip" data-group="niche" data-value="穿搭">穿搭</button>
+          <button type="button" class="chip" data-group="niche" data-value="鞋包">鞋包</button>
+          <button type="button" class="chip" data-group="niche" data-value="配饰">配饰</button>
+          <button type="button" class="chip" data-group="niche" data-value="美食">美食</button>
+          <button type="button" class="chip" data-group="niche" data-value="烘焙">烘焙</button>
+          <button type="button" class="chip" data-group="niche" data-value="咖啡">咖啡</button>
+          <button type="button" class="chip" data-group="niche" data-value="探店">探店</button>
+          <button type="button" class="chip" data-group="niche" data-value="母婴">母婴</button>
+          <button type="button" class="chip" data-group="niche" data-value="育儿">育儿</button>
+          <button type="button" class="chip" data-group="niche" data-value="亲子教育">亲子教育</button>
+          <button type="button" class="chip" data-group="niche" data-value="健身">健身</button>
+          <button type="button" class="chip" data-group="niche" data-value="减肥">减肥</button>
+          <button type="button" class="chip" data-group="niche" data-value="瑜伽">瑜伽</button>
+          <button type="button" class="chip" data-group="niche" data-value="跑步">跑步</button>
+          <button type="button" class="chip" data-group="niche" data-value="户外运动">户外运动</button>
+          <button type="button" class="chip" data-group="niche" data-value="家居">家居</button>
+          <button type="button" class="chip" data-group="niche" data-value="装修">装修</button>
+          <button type="button" class="chip" data-group="niche" data-value="收纳整理">收纳整理</button>
+          <button type="button" class="chip" data-group="niche" data-value="园艺">园艺</button>
+          <button type="button" class="chip" data-group="niche" data-value="数码">数码</button>
+          <button type="button" class="chip" data-group="niche" data-value="游戏">游戏</button>
+          <button type="button" class="chip" data-group="niche" data-value="摄影">摄影</button>
+          <button type="button" class="chip" data-group="niche" data-value="AI工具">AI工具</button>
+          <button type="button" class="chip" data-group="niche" data-value="旅行">旅行</button>
+          <button type="button" class="chip" data-group="niche" data-value="露营">露营</button>
+          <button type="button" class="chip" data-group="niche" data-value="自驾">自驾</button>
+          <button type="button" class="chip" data-group="niche" data-value="读书">读书</button>
+          <button type="button" class="chip" data-group="niche" data-value="影视">影视</button>
+          <button type="button" class="chip" data-group="niche" data-value="音乐">音乐</button>
+          <button type="button" class="chip" data-group="niche" data-value="二次元">二次元</button>
+          <button type="button" class="chip" data-group="niche" data-value="手工">手工</button>
+          <button type="button" class="chip" data-group="niche" data-value="情感">情感</button>
+          <button type="button" class="chip" data-group="niche" data-value="婚嫁">婚嫁</button>
+          <button type="button" class="chip" data-group="niche" data-value="星座">星座</button>
+          <button type="button" class="chip" data-group="niche" data-value="职场">职场</button>
+          <button type="button" class="chip" data-group="niche" data-value="副业">副业</button>
+          <button type="button" class="chip" data-group="niche" data-value="创业">创业</button>
+          <button type="button" class="chip" data-group="niche" data-value="金融投资">金融投资</button>
+          <button type="button" class="chip" data-group="niche" data-value="房产">房产</button>
+          <button type="button" class="chip" data-group="niche" data-value="宠物">宠物</button>
+          <button type="button" class="chip" data-group="niche" data-value="汽车">汽车</button>
+          <button type="button" class="chip" data-group="niche" data-value="健康养生">健康养生</button>
+          <button type="button" class="chip" data-group="niche" data-value="中医">中医</button>
+        </div>
+          </div>
+        </div>
+
+      <!-- 问题 — diagnose mode only -->
+      <div class="chip-accordion diagnose-only" data-accordion="problem">
+          <button type="button" class="chip-accordion-head" aria-expanded="false">
+            <span class="chip-accordion-name">问题</span>
+            <span class="chip-accordion-value" id="val-problem">—</span>
+            <span class="chip-accordion-chevron"></span>
+          </button>
+          <div class="chip-accordion-body">
+        <div class="chips" data-group-wrap="problem">
+          <button type="button" class="chip active" data-group="problem" data-value="流量差">流量差</button>
+          <button type="button" class="chip" data-group="problem" data-value="不涨粉">不涨粉</button>
+          <button type="button" class="chip" data-group="problem" data-value="没互动">没互动</button>
+          <button type="button" class="chip" data-group="problem" data-value="标题党">标题党</button>
+          <button type="button" class="chip" data-group="problem" data-value="封面丑">封面丑</button>
+          <button type="button" class="chip" data-group="problem" data-value="内容干">内容干</button>
+          <button type="button" class="chip" data-group="problem" data-value="限流了">限流了</button>
+          <button type="button" class="chip" data-group="problem" data-value="转化低">转化低</button>
+        </div>
+          </div>
+        </div>
+
+      <!-- 风格 — viral mode only -->
+      <div class="chip-accordion viral-only" data-accordion="style">
+          <button type="button" class="chip-accordion-head" aria-expanded="false">
+            <span class="chip-accordion-name">风格</span>
+            <span class="chip-accordion-value" id="val-style">—</span>
+            <span class="chip-accordion-chevron"></span>
+          </button>
+          <div class="chip-accordion-body">
+        <div class="chips" data-group-wrap="style">
+          <button type="button" class="chip active" data-group="style" data-value="干货分享">干货分享</button>
+          <button type="button" class="chip" data-group="style" data-value="种草测评">种草测评</button>
+          <button type="button" class="chip" data-group="style" data-value="情感故事">情感故事</button>
+          <button type="button" class="chip" data-group="style" data-value="搞笑段子">搞笑段子</button>
+          <button type="button" class="chip" data-group="style" data-value="教程攻略">教程攻略</button>
+          <button type="button" class="chip" data-group="style" data-value="生活日常">生活日常</button>
+        </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="diagnose-label" id="diagnose-label">正在为【小红书 · 护肤 · 流量差】诊断</div>
+    </div>
+
+    <button type="button" class="btn-primary" id="btn-diagnose">立即诊断</button>
+  </section>
+
+  <!-- Loading Screen -->
+  <section id="screen-loading" class="screen">
+    <div class="loader-ring"></div>
+    <p class="loading-title" id="loading-title">深度诊断中</p>
+    <p class="loading-step" id="loading-step"></p>
+    <div class="progress-bar">
+      <div class="progress-fill" id="progress-fill"></div>
+    </div>
+    <p class="loading-eta">预计 3 秒完成</p>
+  </section>
+
+  <!-- Report Screen -->
+  <section id="screen-report" class="screen mode-diagnose">
+    <div class="report-top">
+      <h2 id="report-title">诊断报告</h2>
+      <button class="btn-icon" id="btn-history-report" title="历史记录">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+      </button>
+    </div>
+
+    <!-- Score Ring (shared) -->
+    <div class="score-ring-wrap">
+      <svg class="score-ring" viewBox="0 0 120 120" width="100" height="100">
+        <circle class="score-bg" cx="60" cy="60" r="50" fill="none" stroke="#e5e7eb" stroke-width="8"/>
+        <circle class="score-arc" id="score-arc" cx="60" cy="60" r="50" fill="none" stroke="url(#scoreGrad)" stroke-width="8" stroke-linecap="round" stroke-dasharray="314" stroke-dashoffset="314" transform="rotate(-90 60 60)"/>
+        <defs>
+          <linearGradient id="scoreGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#1b4332"/>
+            <stop offset="100%" stop-color="#40916c"/>
+          </linearGradient>
+        </defs>
+        <text x="60" y="56" text-anchor="middle" class="score-num" id="score-num">72</text>
+        <text x="60" y="72" text-anchor="middle" class="score-label-svg" id="score-label-svg">诊断分</text>
+      </svg>
+    </div>
+
+    <!-- ── DIAGNOSE MODE CARDS ── -->
+
+    <!-- 诊断摘要 -->
+    <div class="card diagnose-only" id="card-summary">
+      <div class="card-label">诊断摘要</div>
+      <div class="meta-tags" id="meta-tags"></div>
+      <div class="card-body summary-body" id="report-summary"></div>
+    </div>
+
+    <!-- 标题优化 -->
+    <div class="card diagnose-only">
+      <div class="card-header-row">
+        <div class="card-label">标题优化</div>
+        <button class="btn-copy-all" id="copy-titles">📋 复制全部</button>
+      </div>
+      <div class="card-body" id="report-titles"></div>
+    </div>
+
+    <!-- 正文改写 -->
+    <div class="card card-highlight diagnose-only">
+      <div class="card-header-row">
+        <div class="card-label">✨ AI 改写版</div>
+        <button class="btn-copy" id="copy-rewrite">📋 复制</button>
+      </div>
+      <div class="card-body" id="report-rewrite"></div>
+      <div class="quotes" id="report-quotes"></div>
+    </div>
+
+    <!-- 标签建议 -->
+    <div class="card diagnose-only">
+      <div class="card-header-row">
+        <div class="card-label">标签建议</div>
+        <button class="btn-copy-all" id="copy-tags">📋 复制</button>
+      </div>
+      <div class="tag-cloud" id="report-tags"></div>
+    </div>
+
+    <!-- 为什么这样改 -->
+    <div class="card diagnose-only">
+      <div class="card-label">为什么这样改？</div>
+      <div id="report-analysis"></div>
+    </div>
+
+    <!-- 发布建议 -->
+    <div class="card diagnose-only">
+      <div class="card-label">发布建议</div>
+      <div class="card-body" id="report-publish"></div>
+    </div>
+
+    <!-- ── VIRAL MODE CARDS ── -->
+
+    <!-- 生成参数 -->
+    <div class="card viral-only" id="card-viral-params">
+      <div class="card-label">生成参数</div>
+      <div class="meta-tags" id="viral-meta-tags"></div>
+      <div class="viral-keyword" id="viral-keyword-display"></div>
+    </div>
+
+    <!-- 爆款文案 × 3 -->
+    <div class="card card-highlight viral-only">
+      <div class="card-header-row">
+        <div class="card-label">✨ 爆款文案方案</div>
+        <span class="card-tip">3 个方向任选</span>
+      </div>
+      <div id="report-viral-copies"></div>
+    </div>
+
+    <!-- 推荐标签 -->
+    <div class="card viral-only">
+      <div class="card-header-row">
+        <div class="card-label">推荐标签</div>
+        <button class="btn-copy-all" id="copy-viral-tags">📋 复制</button>
+      </div>
+      <div class="tag-cloud" id="report-viral-tags"></div>
+    </div>
+
+    <!-- 发布策略 -->
+    <div class="card viral-only">
+      <div class="card-label">发布策略</div>
+      <div class="card-body" id="report-viral-publish"></div>
+    </div>
+
+    <button type="button" class="btn-primary" id="btn-back">重新诊断</button>
+  </section>
+
+  <script src="script.js"></script>
+</body>
+</html>
